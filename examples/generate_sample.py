@@ -6,7 +6,7 @@ columns that are ignored.
 
 Usage:
     python examples/generate_sample.py            # writes examples/sample_report_card.xlsx
-    python school_grades.py examples/sample_report_card.xlsx
+    school-grades examples/sample_report_card.xlsx
 """
 
 from __future__ import annotations
@@ -81,8 +81,10 @@ def build_sample(seed: int = 42) -> pd.DataFrame:
 
 
 def main() -> int:
-    output = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name(
-        "sample_report_card.xlsx"
+    output = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path(__file__).with_name("sample_report_card.xlsx")
     )
     build_sample().to_excel(output, index=False)
     print(f"Sample export written to {output}")

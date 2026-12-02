@@ -1,15 +1,27 @@
 # Python
 __pycache__/
 *.py[cod]
-.pytest_cache/
 .venv/
 venv/
 env/
 
-# Spreadsheets contain real student data: never commit them.
+# Build, test and tool caches
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Report cards hold students' personal data: never commit spreadsheets.
 *.xlsx
 *.XLSX
+*.xlsm
 *.xls
+*.XLS
 *.csv
 ~$*
 
