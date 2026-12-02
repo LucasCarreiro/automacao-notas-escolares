@@ -113,7 +113,8 @@ def load_report_card(path: str | Path, columns: str = DEFAULT_COLUMNS) -> pd.Dat
     if len(set(positions)) != len(positions):
         raise ValueError(f"Column letters must be unique: {columns}")
 
-    raw = pd.read_excel(path, usecols=positions)
+    # openpyxl is named explicitly so results don't change with pandas' defaults.
+    raw = pd.read_excel(path, usecols=positions, engine="openpyxl")
     # pandas returns the columns in sheet order; put them back in FIELDS order.
     sheet_order = sorted(positions)
     data = raw.iloc[:, [sheet_order.index(position) for position in positions]]

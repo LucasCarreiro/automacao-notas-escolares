@@ -24,7 +24,7 @@ def test_writes_one_sheet_per_term(tmp_path: Path, export: Path) -> None:
     output = tmp_path / "out.xlsx"
     assert main([str(export), "-o", str(output)]) == 0
 
-    sheets = pd.read_excel(output, sheet_name=None)
+    sheets = pd.read_excel(output, engine="openpyxl", sheet_name=None)
     assert list(sheets) == ["1º BIM", "2º BIM"]
     assert sheets["1º BIM"].loc[0, "student_id"] == 101
     assert sheets["1º BIM"].loc[0, "letter_grade"] == "A+"
@@ -39,7 +39,7 @@ def test_custom_columns_and_term_filter(tmp_path: Path) -> None:
     args = [str(source), "-o", str(output), "--columns", columns, "--terms", "2º BIM"]
     assert main(args) == 0
 
-    sheets = pd.read_excel(output, sheet_name=None)
+    sheets = pd.read_excel(output, engine="openpyxl", sheet_name=None)
     assert list(sheets) == ["2º BIM"]
     assert sheets["2º BIM"]["student_id"].tolist() == [101, 102]
 
